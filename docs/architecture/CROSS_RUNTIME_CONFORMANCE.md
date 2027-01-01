@@ -85,7 +85,7 @@ Each runtime has `.github/workflows/conformance.yml`:
 - sets `WBF_CONFORMANCE_REQUIRED=1` and `WBF_CONFORMANCE_FIXTURES` to the checkout's `tests/conformance/fixtures`
 - runs the native adapter and uploads the JSON report
 
-The trigger is `workflow_dispatch` only. **Activation** (approved under ADR-0008, pending) means adding `push` and `pull_request` triggers once the Core fixtures are committed and the tag exists. Until the tag exists a manual run fails at checkout, which is the intended signal. The existing `ci.yml` in each runtime is unchanged; there the conformance tests skip because no Core checkout is present.
+The trigger is `workflow_dispatch` only. The Core fixtures and the tag `conformance-v0.2.0` now exist. **Activation** (approved under ADR-0008, not yet done) also requires pinning the checkout ref to the full Core SHA (section 10.4) and adding `push` and `pull_request` triggers. With the current `conformance-v0.1.0` ref, a manual run fails at checkout, because that tag does not exist. The existing `ci.yml` in each runtime is unchanged; there the conformance tests skip because no Core checkout is present.
 
 ## 6. Normalization rules (authoritative list)
 
@@ -193,7 +193,7 @@ Negative controls, run against temporary copies of the fixtures. Each one failed
 
 Without `WBF_CONFORMANCE_REQUIRED`, a missing checkout skips.
 
-**Parity statement.** Both runtimes produce identical normalized outcomes for all 33 fixtures of suite 0.1.0. That covers narrow slices of five areas: `required`/unknown-rule validation, step sequencing and fail-fast, Business Function result statuses, fail-closed authorization and lifecycle enablement. It is **not** a general equivalence claim. Everything in §8 is unverified, and the suite is not yet tagged or run in CI.
+**Parity statement (historical, suite 0.1.0).** Both runtimes produced identical normalized outcomes for all 33 fixtures of suite 0.1.0. That covers narrow slices of five areas: `required`/unknown-rule validation, step sequencing and fail-fast, Business Function result statuses, fail-closed authorization and lifecycle enablement. It is **not** a general equivalence claim. Everything in §8 is unverified. For the current suite 0.2.0 (36 fixtures, tag `conformance-v0.2.0`), see section 10. Runtime CI integration for suite 0.2.0 is not yet active.
 
 ## 8. Not yet covered (planned)
 
@@ -214,12 +214,12 @@ Without `WBF_CONFORMANCE_REQUIRED`, a missing checkout skips.
 | C0 fixture format + initial fixtures | **Done** (33 fixtures) |
 | C1 adapters in both runtimes, known-difference lists | **Done** (lists empty) |
 | C2 fix the P0/P1 runtime defects | **Done** for M0 scope and D1/D8 |
-| C3 CI wiring against a pinned Core tag | **Prepared** (`conformance.yml`, manual trigger). Activation pending Core commit and tag `conformance-v0.2.0` |
+| C3 CI wiring against a pinned Core tag | **Prepared** (`conformance.yml`, manual trigger). Core baseline and tag `conformance-v0.2.0` are published (Core commit `68be96acd84150b26e7b29f39db928b7d80f9429`). Runtime pinning to that SHA and activation are not yet done. Separate CI integration task |
 | C4 fixture schema, suite manifest | **Done**. Remaining areas (§8) open |
 
 ## 10. Versioning, release identity and immutable baseline (WBF-12G)
 
-**Status: suite version 0.2.0 approved for finalization.** The Platform Owner approved suite version `0.2.0` for the canonical 36-fixture baseline. This section records the conventions that apply. It does not create commits, tags, release artifacts or CI changes. Those follow the release stage.
+**Status: suite version 0.2.0 is published.** The Platform Owner approved suite version `0.2.0` for the canonical 36-fixture baseline. Canonical commit `68be96acd84150b26e7b29f39db928b7d80f9429` exists on the publication branch `wbf-12n-core-publication`. PR #3 proposes merging this commit into Core `main`. PR #3 is open and not merged. Tag `conformance-v0.2.0` already exists and points to that commit. This section records the conventions that apply. Runtime CI pinning and activation are separate activities and are not covered by this document's status.
 
 ### 10.1 Version concepts, kept separate
 
@@ -238,25 +238,25 @@ Rules:
 
 ### 10.2 Canonical baseline facts
 
-| Item | Committed baseline (Core `HEAD` `4292d17`) | Canonical working-tree baseline |
+| Item | Committed baseline (Core `HEAD` `4292d17`) | Canonical baseline (tag `conformance-v0.2.0`, commit `68be96a…`) |
 |---|---|---|
 | `suiteVersion` | `0.1.0` | `0.2.0` |
 | `fixtureCount` | 33 | 36 |
 | Fixtures added | none | AUTH-005, AUTH-006, VAL-010 |
 | Existing expected outcomes changed | none | none |
-| Adapters | Committed in both runtimes before WBF-12B. They cannot run the `permission` mode or the VAL-010 normalization | Uncommitted adapter changes in both runtimes support both |
+| Adapters | Committed in both runtimes before WBF-12B. They cannot run the `permission` mode or the VAL-010 normalization | Adapter changes that support both are committed locally on runtime branches `wbf-12l-laravel-adapter` (`e05c5b7…`) and `wbf-12l-node-adapter` (`0e8bd1c…`). They are not yet pushed, and not merged into the runtime main branches |
 
 ### 10.3 Explicit empty-string field
 
 A6.5 stands as clarified in WBF-12F. An omitted field normalizes to `null`. An explicitly supplied empty string is unspecified. No production runtime change is authorized for it, and no fixture in suite 0.2.0 covers it.
 
-### 10.4 Tag and CI plan (not executed)
+### 10.4 Tag and CI plan (status)
 
-1. Commit the canonical baseline to Core `main`. This is the first commit of the WBF-12G commit plan.
-2. Create the annotated tag `conformance-v0.2.0` on that commit, after the Platform Owner authorizes tagging.
-3. Record the full commit SHA in the tag annotation and in the runtime CI pin. Do not write it into the digested suite files (`RELEASE_NOTES.md` and `README.md` included), because that would change their digests and the commit would no longer match.
+1. Commit the canonical baseline. **Done:** commit `68be96acd84150b26e7b29f39db928b7d80f9429`, parent `4292d179941938e21b1c539a8f37f9acabb1cc55`, on the publication branch `wbf-12n-core-publication`. PR #3 proposes merging it into Core `main`. PR #3 is open and not merged.
+2. Create the annotated tag `conformance-v0.2.0` on that commit. **Done:** tag object `038d0f91b511767794f461cc01dbd429be1aeb57`, peeling to `68be96acd84150b26e7b29f39db928b7d80f9429`, published on `origin`.
+3. Record the full commit SHA in the tag annotation and in the runtime CI pin. Do not write it into the digested suite files (`RELEASE_NOTES.md` and `README.md` included), because that would change their digests and the commit would no longer match. The tag annotation carries the SHA. The runtime pin is not yet done.
 4. The obsolete reference `conformance-v0.1.0` is retired. No retroactive tag is created, and no existing tag is moved.
-5. At the release stage, change both runtimes' `conformance.yml` to `ref: <FULL_CORE_SHA> # conformance-v0.2.0`, in the same way.
+5. **Not done:** change both runtimes' `conformance.yml` to `ref: 68be96acd84150b26e7b29f39db928b7d80f9429 # conformance-v0.2.0`. This is a separate runtime CI integration task.
 
 ### 10.5 Immutable references
 
@@ -279,4 +279,4 @@ Both runtimes reference the same full Core commit SHA. Both run the same 36 fixt
 
 ### 10.8 CI reference status
 
-The runtime `conformance.yml` files still check out `conformance-v0.1.0`, which does not exist. Remote tags checked during WBF-12G: Core has only `v1.0.0-preview`. The workflows stay unchanged until the release stage.
+The runtime `conformance.yml` files in the committed workflows still check out the retired reference `conformance-v0.1.0`, which does not exist. Core now publishes `conformance-v0.2.0` at `68be96acd84150b26e7b29f39db928b7d80f9429`, confirmed with `git ls-remote` after publication. The runtime workflows are not yet pinned to that SHA, and this document does not claim that they are. Pinning and activation are a separate CI integration task.

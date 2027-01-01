@@ -530,7 +530,7 @@ Status vocabulary:
 | Templates | 🚧 In progress (placeholders) |
 | Laravel runtime | Implemented, tested (own suite green), tag `v0.1.0` |
 | Node.js runtime | Implemented, tested (own suite green), package `0.4.0`, no release tag |
-| Cross-runtime conformance | 🚧 Suite v0.2.0, 36 fixtures (33 in the committed 0.1.0 baseline) (validation, workflow, business function, authorization, lifecycle). **Laravel 36/36, Node 36/36** (working tree, required mode), no known differences, identical normalized outputs. Suite not tagged, CI not active. The fixtures cover narrow slices of each area, so this is **not** a general parity claim |
+| Cross-runtime conformance | 🚧 Suite v0.2.0, 36 fixtures (33 in the committed 0.1.0 baseline) (validation, workflow, business function, authorization, lifecycle). Published baseline: tag `conformance-v0.2.0` at Core commit `68be96acd84150b26e7b29f39db928b7d80f9429`. Both runtime adapters pass all 36 fixtures in verification (Laravel and Node each run 37 conformance tests, including the suite integrity test), with no known differences. Adapter changes are not yet merged into the runtime main branches. Runtime CI integration is not active. The fixtures cover narrow slices of each area, so this is **not** a general parity claim |
 | Framework Libraries | 🚧 Planned |
 | Development Quality Platform (DQP) | 🚧 Under development |
 
@@ -575,7 +575,7 @@ The evolution of WBF is planned in progressive phases.
 - Integration Examples
 - Best Practice Guides
 
-**Status:** Early implementations exist. Both pass the 36 fixtures of suite 0.2.0, which is approved and not yet tagged. Conformance CI is prepared but not active (ROADMAP.md M3).
+**Status:** Early implementations exist. Suite 0.2.0 (36 fixtures) is published as tag `conformance-v0.2.0`, at Core commit `68be96acd84150b26e7b29f39db928b7d80f9429`. Both runtime adapters pass its 36 fixtures in verification. Their adapter changes are not yet merged into the runtime main branches. Conformance CI is prepared but not active (ROADMAP.md M3).
 
 ---
 
