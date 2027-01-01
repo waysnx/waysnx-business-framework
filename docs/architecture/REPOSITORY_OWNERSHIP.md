@@ -96,7 +96,7 @@ Removal plan (approved 2026-11-01. R2, R3 and R4 executed, R5 open; see §4.1):
 ## 6. How Core contract changes propagate
 
 1. A change starts in Core as a spec PR, plus an ADR for architectural changes, plus fixture changes in `tests/conformance/fixtures/`. The fixture `suiteVersion` is bumped.
-2. Core is tagged (`conformance-vX.Y.Z`) once approved. *No tags have been created. `conformance-v0.1.0` is prepared but untagged.*
+2. Core is tagged (`conformance-vX.Y.Z`) once approved. *No tags have been created. `conformance-v0.2.0` is the planned tag for suite 0.2.0. `conformance-v0.1.0` is retired and will not be created.*
 3. Each runtime opens an implementation PR that references the Core PR or tag. Its adapter runs the new fixtures. Unmet fixtures are listed in `conformance-known-differences.json` with a finding or decision reference.
 4. Runtime CI checks out the pinned Core tag with `WBF_CONFORMANCE_REQUIRED=1` (ADR-0008). *Workflow files `.github/workflows/conformance.yml` are prepared in both runtimes with a manual trigger only. Activation is pending the Core commit and the tag. Locally the sibling checkout or `$WBF_CONFORMANCE_FIXTURES` is used.*
 5. The capability matrix is updated from the adapters' JSON reports (`$WBF_CONFORMANCE_REPORT`).
@@ -121,7 +121,7 @@ It links to the capability matrix. Rules:
 | Version | Owner | Current |
 |---|---|---|
 | WBF Specification | Core | Tag `v1.0.0-preview`. All normative docs are Draft |
-| Conformance suite | Core | `0.1.0`, 33 fixtures (`tests/conformance/suite.json`). Untagged |
+| Conformance suite | Core | `0.2.0`, 36 fixtures (`tests/conformance/suite.json`). The committed 0.1.0 baseline had 33. Untagged until `conformance-v0.2.0` is authorized |
 | Laravel package | Laravel | Tag `v0.1.0` (unchanged in Phase 0) |
 | Node package | Node | `package.json` 0.4.0, untagged (unchanged in Phase 0) |
 

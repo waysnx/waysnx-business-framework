@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/waysnx/waysnx-business-framework/tests/conformance/fixture.schema.json",
   "title": "WBF conformance fixture file",
-  "description": "Structure of one fixture file in tests/conformance/fixtures (suite 0.1.0). Per-contract rules (allowed expected keys, allowed status values, fixture ID list) are defined in suite.json and enforced by both runtime adapters.",
+  "description": "Structure of one fixture file in tests/conformance/fixtures. Per-contract rules (allowed expected keys, allowed status values, fixture ID list) are defined in suite.json and enforced by both runtime adapters.",
   "type": "object",
   "required": ["contract", "suiteVersion", "description", "fixtures"],
   "properties": {

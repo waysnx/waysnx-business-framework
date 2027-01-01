@@ -1,6 +1,6 @@
 {
   "contract": "validation",
-  "suiteVersion": "0.1.0",
+  "suiteVersion": "0.2.0",
   "description": "Validation contract (Phase 0 decision D2): built-in 'required' semantics, fail-closed unknown rules, warning and error reporting.",
   "inputFormat": {
     "rules": "Ordered list of rules. Each rule: { id, type, field?, severity? (error|warning, default error), code?, message? }",
@@ -143,6 +143,20 @@
         "data": { "count": 0, "flag": false }
       },
       "expected": { "status": "passed", "errors": [], "warnings": [] },
+      "metadata": { "decisions": ["D2"] }
+    },
+    {
+      "id": "VAL-010",
+      "description": "Malformed required rule: no field is defined. Fails closed with an invalid-rule error, never a pass",
+      "input": {
+        "rules": [{ "id": "r1", "type": "required" }],
+        "data": { "name": "Alice" }
+      },
+      "expected": {
+        "status": "failed",
+        "errors": [{ "ruleId": "r1", "field": null, "code": "WBF.VALIDATION.INVALID_RULE" }],
+        "warnings": []
+      },
       "metadata": { "decisions": ["D2"] }
     }
   ]
