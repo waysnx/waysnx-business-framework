@@ -1,6 +1,6 @@
 {
   "contract": "authorization",
-  "suiteVersion": "0.1.0",
+  "suiteVersion": "0.2.0",
   "description": "Fail-closed authorization (Phase 0 decision D6). Uses the business-function input format; behavior is always 'succeed'.",
   "expectedFormat": {
     "status": "success | authorization_failure",
@@ -62,6 +62,36 @@
         "response": { "ok": true }
       },
       "expected": { "status": "authorization_failure", "logicInvoked": false, "authorizationReason": "invalid_decision" },
+      "metadata": { "decisions": ["D6"] }
+    },
+    {
+      "id": "AUTH-005",
+      "description": "Caller lacks the permission declared by the business function. The application authorizer denies; logic must not run",
+      "input": {
+        "function": { "id": "T.AUTH.CHECK.RUN", "module": "T", "domain": "AUTH", "capability": "CHECK", "permissions": ["check:run"] },
+        "request": {},
+        "caller": "user-1",
+        "callerPermissions": [],
+        "authorization": "permission",
+        "behavior": "succeed",
+        "response": { "ok": true }
+      },
+      "expected": { "status": "authorization_failure", "logicInvoked": false, "authorizationReason": "denied" },
+      "metadata": { "decisions": ["D6"] }
+    },
+    {
+      "id": "AUTH-006",
+      "description": "Caller holds the permission declared by the business function. The application authorizer allows and the business logic runs",
+      "input": {
+        "function": { "id": "T.AUTH.CHECK.RUN", "module": "T", "domain": "AUTH", "capability": "CHECK", "permissions": ["check:run"] },
+        "request": {},
+        "caller": "user-1",
+        "callerPermissions": ["check:run"],
+        "authorization": "permission",
+        "behavior": "succeed",
+        "response": { "ok": true }
+      },
+      "expected": { "status": "success", "logicInvoked": true, "authorizationReason": "allowed" },
       "metadata": { "decisions": ["D6"] }
     }
   ]

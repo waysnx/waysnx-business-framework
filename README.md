@@ -530,7 +530,7 @@ Status vocabulary:
 | Templates | 🚧 In progress (placeholders) |
 | Laravel runtime | Implemented, tested (own suite green), tag `v0.1.0` |
 | Node.js runtime | Implemented, tested (own suite green), package `0.4.0`, no release tag |
-| Cross-runtime conformance | 🚧 Suite v0.1.0, 33 fixtures (validation, workflow, business function, authorization, lifecycle). **Laravel 33/33, Node 33/33**, no known differences, identical normalized outputs. Suite not tagged, CI not active. The fixtures cover narrow slices of each area, so this is **not** a general parity claim |
+| Cross-runtime conformance | 🚧 Suite v0.2.0, 36 fixtures (33 in the committed 0.1.0 baseline) (validation, workflow, business function, authorization, lifecycle). Published baseline: tag `conformance-v0.2.0` at Core commit `68be96acd84150b26e7b29f39db928b7d80f9429`. Both runtime adapters pass all 36 fixtures in verification (Laravel and Node each run 37 conformance tests, including the suite integrity test), with no known differences. Adapter changes are not yet merged into the runtime main branches. Runtime CI integration is not active. The fixtures cover narrow slices of each area, so this is **not** a general parity claim |
 | Framework Libraries | 🚧 Planned |
 | Development Quality Platform (DQP) | 🚧 Under development |
 
@@ -570,12 +570,12 @@ The evolution of WBF is planned in progressive phases.
 
 - Laravel implementation (early, 0.x)
 - Node.js / TypeScript implementation (early, 0.x)
-- Shared conformance suite (initial, v0.1.0)
+- Shared conformance suite (suite 0.2.0, 36 fixtures)
 - Sample Applications
 - Integration Examples
 - Best Practice Guides
 
-**Status:** Early implementations exist. Both pass the 33 fixtures of the untagged suite v0.1.0. Conformance CI is prepared but not active (ROADMAP.md M3).
+**Status:** Early implementations exist. Suite 0.2.0 (36 fixtures) is published as tag `conformance-v0.2.0`, at Core commit `68be96acd84150b26e7b29f39db928b7d80f9429`. Both runtime adapters pass its 36 fixtures in verification. Their adapter changes are not yet merged into the runtime main branches. Conformance CI is prepared but not active (ROADMAP.md M3).
 
 ---
 

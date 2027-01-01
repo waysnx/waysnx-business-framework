@@ -1,6 +1,6 @@
 {
   "contract": "business-function",
-  "suiteVersion": "0.1.0",
+  "suiteVersion": "0.2.0",
   "description": "Business Function execution outcomes, classified with the proposed result statuses of decision D1.",
   "inputFormat": {
     "function": "Business Function identity { id, module, domain, capability }.",

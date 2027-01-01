@@ -1,6 +1,24 @@
 # WBF Conformance Suite – Release Notes
 
+## 0.2.0 (canonical 36-fixture baseline, approved, not tagged)
+
+Contents: 36 fixtures. The committed baseline has 33. Three fixtures were added.
+
+| Change | Detail |
+|---|---|
+| Added AUTH-005 | Caller lacks the permission declared by the business function. Expected: `authorization_failure`, logic not invoked, reason `denied` |
+| Added AUTH-006 | Caller holds the declared permission. Expected: `success`, logic invoked, reason `allowed` |
+| Added VAL-010 | A required rule with no field fails closed with `WBF.VALIDATION.INVALID_RULE`. Normalized `field` is `null` |
+| Input model | New authorization mode `permission`, using the function's declared `permissions` and the caller's `callerPermissions` |
+| Normalization | A6.5 clarified. An omitted field normalizes to `null`. An explicit empty string is unspecified until a fixture defines it |
+
+Version: `suiteVersion` is `0.2.0` in `suite.json` and all six fixture-collection files. The Platform Owner approved this version for the canonical baseline (WBF-12G). Tag `conformance-v0.2.0` is pending the release stage. The commit SHA is recorded in the tag annotation and in the runtime CI pin, not in this file, because this file is part of the digest set. The change to `0.2.0` is proposed and awaits Platform Owner approval (CROSS_RUNTIME_CONFORMANCE.md section 10). The adapters in both runtimes support the new mode in uncommitted changes.
+
+Verification in the working tree (required mode): all 36 fixtures pass in both runtimes. Laravel and Node each report 41 conformance tests, including the suite integrity test and the negative-path checks.
+
 ## 0.1.0 (baseline, prepared 2026-11-01, not tagged)
+
+> Retired. The reference `conformance-v0.1.0` will not be created. This section is the historical 33-fixture record.
 
 **Tag:** `conformance-v0.1.0` is **not created**. Creating it is not yet authorized. It should point at the Core commit that contains this directory as reviewed. Runtime CI is pinned to that tag (ADR-0008) and stays inactive until it exists.
 

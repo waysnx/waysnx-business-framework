@@ -1,6 +1,6 @@
 {
   "suite": "wbf-conformance",
-  "suiteVersion": "0.1.0",
+  "suiteVersion": "0.2.0",
   "description": "WBF cross-runtime conformance suite manifest. Adapters MUST verify that every listed file exists, declares this suiteVersion and contract, contains exactly the listed fixture IDs in order, and that every fixture conforms to fixture.schema.json and to the per-contract rules below.",
   "fixtureSchema": "fixture.schema.json",
   "contracts": {
@@ -8,7 +8,7 @@
       "file": "fixtures/validation.json",
       "expectedKeys": ["status", "errors", "warnings"],
       "statuses": ["passed", "failed"],
-      "fixtureIds": ["VAL-001", "VAL-002", "VAL-003", "VAL-004", "VAL-005", "VAL-006", "VAL-007", "VAL-008", "VAL-009"]
+      "fixtureIds": ["VAL-001", "VAL-002", "VAL-003", "VAL-004", "VAL-005", "VAL-006", "VAL-007", "VAL-008", "VAL-009", "VAL-010"]
     },
     "workflow": {
       "file": "fixtures/workflow.json",
@@ -26,7 +26,7 @@
       "file": "fixtures/authorization.json",
       "expectedKeys": ["status", "logicInvoked", "response", "authorizationReason"],
       "statuses": ["success", "validation_failure", "authorization_failure", "not_found", "business_rule_failure", "execution_failure"],
-      "fixtureIds": ["AUTH-001", "AUTH-002", "AUTH-003", "AUTH-004"]
+      "fixtureIds": ["AUTH-001", "AUTH-002", "AUTH-003", "AUTH-004", "AUTH-005", "AUTH-006"]
     },
     "lifecycle": {
       "file": "fixtures/lifecycle.json",
@@ -35,5 +35,5 @@
       "fixtureIds": ["LC-001", "LC-002", "LC-003"]
     }
   },
-  "fixtureCount": 33
+  "fixtureCount": 36
 }

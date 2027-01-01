@@ -1,6 +1,6 @@
 {
   "contract": "workflow",
-  "suiteVersion": "0.1.0",
+  "suiteVersion": "0.2.0",
   "description": "Workflow sequencing and Business Function invocation (Phase 0 findings LAR-02, LAR-03, NOD-02).",
   "inputFormat": {
     "steps": "Declared steps in declaration (array) order: { id, sequence?, function }. A step without 'sequence' omits the value entirely.",

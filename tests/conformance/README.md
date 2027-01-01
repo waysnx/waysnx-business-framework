@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Suite version | 0.1.0 (baseline prepared in Phase 0.1, **not tagged**) |
-| Fixtures | 33 (`suite.json` → `fixtureCount`) |
+| Suite version | 0.2.0 (canonical 36-fixture baseline, approved for finalization), **not tagged**. The committed 0.1.0 baseline had 33 fixtures and is historical. See CROSS_RUNTIME_CONFORMANCE.md section 10 |
+| Fixtures | 36, the canonical 0.2.0 collection. The committed 0.1.0 baseline had 33 (`suite.json` → `fixtureCount`) |
 | Owner | `waysnx-business-framework` (this repository) |
 | Strategy | [docs/architecture/CROSS_RUNTIME_CONFORMANCE.md](../../docs/architecture/CROSS_RUNTIME_CONFORMANCE.md) |
 | Release notes | [RELEASE_NOTES.md](RELEASE_NOTES.md) |
@@ -34,10 +34,10 @@ Without `WBF_CONFORMANCE_REQUIRED`, a missing checkout skips the suite so that a
 |---|---|
 | `suite.json` | Manifest: suite version, contract files, allowed `expected` keys and statuses per contract, ordered fixture IDs, total count |
 | `fixture.schema.json` | JSON Schema (draft 2020-12) for fixture files |
-| `fixtures/validation.json` | Validation (D2): VAL-001 … VAL-009 |
+| `fixtures/validation.json` | Validation (D2): VAL-001 … VAL-010 |
 | `fixtures/workflow.json` | Workflow sequencing and invocation (D8, WBF-SPEC-0007): WF-001 … WF-010 |
 | `fixtures/business-function.json` | Business Function result statuses (D1, WBF-SPEC-0006): BF-001 … BF-007 |
-| `fixtures/authorization.json` | Fail-closed authorization (D6): AUTH-001 … AUTH-004 |
+| `fixtures/authorization.json` | Fail-closed authorization (D6): AUTH-001 … AUTH-006 |
 | `fixtures/lifecycle.json` | Lifecycle handler enablement (D12): LC-001 … LC-003 |
 
 ## Fixture structure

@@ -1,6 +1,6 @@
 {
   "contract": "lifecycle",
-  "suiteVersion": "0.1.0",
+  "suiteVersion": "0.2.0",
   "description": "Lifecycle handler enablement semantics (finding NOD-07). Unspecified 'enabled' means enabled in both runtimes.",
   "inputFormat": {
     "handler": "{ id, events[], enabled? }. Omit 'enabled' to exercise the unspecified case.",
