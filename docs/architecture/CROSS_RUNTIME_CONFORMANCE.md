@@ -134,9 +134,16 @@ Each issue is normalized to `{ruleId, field, code}` and grouped by severity into
 - Laravel: `ruleId`, `target`, `errorCode`
 - Node: `context.ruleId`, `context.field`, `code`
 
-**Omitted field.** When a validation rule definition omits its `field` property, the conformance representation normalizes the missing field to `null`. Laravel represents an omitted field as an empty `target`, and Node as an absent `context.field`. Both normalize to `null`. The rule still fails with its code (`WBF.VALIDATION.INVALID_RULE` for a `required` rule without a field), so this is a representation rule and does not hide the failure. Fixture VAL-010 covers this case.
+**Omitted field.** When a validation rule definition omits its `field` property, the conformance representation normalizes the missing field to `null`. Laravel represents an omitted field as an empty `target`, and Node as an absent or `undefined` `context.field`. Both normalize to `null`. The rule still fails with its code (`WBF.VALIDATION.INVALID_RULE` for a `required` rule without a field), so this is a representation rule and does not hide the failure. Fixture VAL-010 covers this case.
 
-**Explicit empty string.** This normalization does not automatically apply to an explicitly supplied empty-string value. Suite 0.2.0 has no fixture for that case, and both runtimes return `failed` with `WBF.VALIDATION.INVALID_RULE`. Their `field` values differ: Laravel keeps an empty `target`, and Node drops the value. The current adapters report `null` for both cases, because the runtime output does not distinguish them. That is an adapter limitation, not a verified outcome. Treat the normalized `field` value of an explicit empty string as unspecified until a fixture defines it.
+**Explicit null.** The current Core contract does not define an explicitly supplied `null` `field` separately from an omitted one. Suite 0.2.0 has no fixture for it. In the observed cases, both runtimes report `null`. That observation does not establish a specified equivalence.
+
+**Explicit empty string.** The current Core contract does not define an explicitly supplied empty-string `field`. The omitted-field rule does not apply to it automatically. Suite 0.2.0 has no fixture for this case, so it is not a conformance requirement. Observed behaviour differs between runtimes:
+
+- Laravel reports `null` for a `required` rule and for an unknown-type rule.
+- Node reports `null` for a `required` rule, and `""` for an unknown-type or custom rule.
+
+For a `required` rule, both runtimes fail with `WBF.VALIDATION.INVALID_RULE`. For an unknown-type rule, both fail with `WBF.VALIDATION.UNKNOWN_RULE`. For the observed rule types, the runtimes differ only in the reported `field` value. This difference is not a conformance failure, because the Core contract does not define this case. A future Core decision, with corresponding fixtures, is required before identical behaviour is mandated.
 
 `status` is `passed` exactly when there is no error-severity issue.
 
